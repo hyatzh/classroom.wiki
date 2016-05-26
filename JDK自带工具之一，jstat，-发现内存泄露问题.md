@@ -51,8 +51,9 @@ jstat工具特别强大，有众多的可选项，详细查看堆内各个部分
     -gcutil：统计gc时，heap情况
     -printcompilation：在Java的方法被编译时，打印其跟踪信息
 
-# DEMO
+# DEMO，OOM先兆
     sudo /usr/java/jdk1.6.0_15/bin/jstat -gcutil -h320 13456 1000
+![执行gcutil结果](https://github.com/hyatzh/classroom/blob/master/jstat_gc.png)
 
 ## 命令输出的内容解释
     S0     Heap上的 Survivor space 0 区已使用空间的百分比
