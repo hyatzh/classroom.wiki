@@ -5,7 +5,7 @@
 
 # 第一步，拷贝密钥
     $ mkdir -p ~/.ssh/persist
-    # scp 用户名@跳板机:~/.ssh/id_rsa ~/.ssh/id_rsa.cn6  #拷贝跳板机的密钥到本地，不同的跳板机可以其不同的名字，比如.cn8等
+    # scp 用户名@跳板机:~/.ssh/id_rsa ~/.ssh/id_rsa.cn6  #拷贝跳板机的密钥到本地，不同的跳板机可以起不同的名字，比如id_rsa.cn8
     $ scp 跳板机:~/.ssh/id_rsa ~/.ssh/id_rsa.cn6
     $ cd .ssh
     $ ssh-keygen -p
