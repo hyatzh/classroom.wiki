@@ -71,15 +71,18 @@ GCT — 从应用程序启动到采样时用于垃圾回收的总时间(单位�
 jstat -gccause 2083 5000 （每隔5秒监控一次）
 
 输出内容含义如下：
-    S0	  Survivor space 0 utilization as a percentage of the space's current capacity.
-    S1	  Survivor space 1 utilization as a percentage of the space's current capacity.
+
+    S0	    Survivor space 0 utilization as a percentage of the space's current capacity.
+    S1	    Survivor space 1 utilization as a percentage of the space's current capacity.
     E	    Eden space utilization as a percentage of the space's current capacity.
     O	    Old space utilization as a percentage of the space's current capacity.
     P	    Permanent space utilization as a percentage of the space's current capacity.
-    YGC	  Number of young generation GC events.
-    YGCT	Young generation garbage collection time.
-    FGC	  Number of full GC events.
-    FGCT	Full garbage collection time.
-    GCT	  Total garbage collection time.
-    LGCC	Cause of last Garbage Collection.
-    GCC	  Cause of current Garbage Collection.
+    YGC	    Number of young generation GC events.
+    YGCT    Young generation garbage collection time.
+    FGC	    Number of full GC events.
+    FGCT    Full garbage collection time.
+    GCT	    Total garbage collection time.
+    LGCC    Cause of last Garbage Collection.
+    GCC	    Cause of current Garbage Collection.
+
+
