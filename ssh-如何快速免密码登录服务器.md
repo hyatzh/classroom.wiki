@@ -3,7 +3,7 @@
 * windows 用户就不要看了，cygwin 貌似也 不支持
 * 本质上把本地伪装成跳板机
 
-# 具体操作
+# 第一步，拷贝密钥
     $ mkdir -p ~/.ssh/persist
     # scp 用户名@跳板机:~/.ssh/id_rsa ~/.ssh/id_rsa.cn6  #拷贝跳板机的密钥到本地，不同的跳板机可以其不同的名字，比如.cn8等
     $ scp 跳板机:~/.ssh/id_rsa ~/.ssh/id_rsa.cn6
@@ -16,7 +16,7 @@
     Enter same passphrase again: # 直接回车
     Your identification has been saved with the new passphrase.
 
-# 修改 ~/.ssh/config 文件
+# 第二步，修改 ~/.ssh/config 文件
     # gateway servers
     Host cn6
         Hostname 跳板机地址
