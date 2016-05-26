@@ -50,3 +50,36 @@ jstat工具特别强大，有众多的可选项，详细查看堆内各个部分
     -gcpermcapacity：统计gc时，permanent区heap容量
     -gcutil：统计gc时，heap情况
     -printcompilation：在Java的方法被编译时，打印其跟踪信息
+
+# DEMO
+    sudo /usr/java/jdk1.6.0_15/bin/jstat -gcutil -h320 13456 1000
+
+## 命令输出的内容解释
+S0 — Heap上的 Survivor space 0 区已使用空间的百分比
+S1 — Heap上的 Survivor space 1 区已使用空间的百分比
+E — Heap上的 Eden space 区已使用空间的百分比
+O — Heap上的 Old space 区已使用空间的百分比
+P — Perm space 区已使用空间的百分比
+YGC — 从应用程序启动到采样时发生 Young GC 的次数
+YGCT — 从应用程序启动到采样时 Young GC 所用的时间(单位秒)
+FGC — 从应用程序启动到采样时发生 Full GC 的次数
+FGCT — 从应用程序启动到采样时 Full GC 所用的时间(单位秒)
+GCT — 从应用程序启动到采样时用于垃圾回收的总时间(单位秒)
+
+监控内存使用情况 参数 （查看内存溢出相对有用）
+
+jstat -gccause 2083 5000 （每隔5秒监控一次）
+
+输出内容含义如下：
+    S0	  Survivor space 0 utilization as a percentage of the space's current capacity.
+    S1	  Survivor space 1 utilization as a percentage of the space's current capacity.
+    E	    Eden space utilization as a percentage of the space's current capacity.
+    O	    Old space utilization as a percentage of the space's current capacity.
+    P	    Permanent space utilization as a percentage of the space's current capacity.
+    YGC	  Number of young generation GC events.
+    YGCT	Young generation garbage collection time.
+    FGC	  Number of full GC events.
+    FGCT	Full garbage collection time.
+    GCT	  Total garbage collection time.
+    LGCC	Cause of last Garbage Collection.
+    GCC	  Cause of current Garbage Collection.
