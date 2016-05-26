@@ -1,0 +1,52 @@
+# 说明
+当java程序出现OOM异常而你需要重现分析并诊断时，或者你想检查你的应用程序是否有内存泄露的问题时，你该怎么办?
+
+很明显，top, ps之类的工具是远远不够的，这时候你可以选择一些工具，比如Jprobe,Jprofiler,Rational Purify等等这些商业授权的Java剖析工具，它们很好用，但是还得需要MONEY；或许我们可以考虑一下JDK自带的一些免费工具，比如: jstack, jconsole, jinfo, jmap, jdb, jstat
+
+jstat工具特别强大，有众多的可选项，详细查看堆内各个部分的使用量，以及加载类的数量。使用时，需加上查看进程的进程id，和所选参数。
+执行：cd $JAVA_HOME/bin中执行jstat，注意jstat后一定要跟参数。
+
+# jstat -help
+    Usage: jstat -help|-options
+           jstat -<option> [-t] [-h<lines>] <vmid> [<interval> [<count>]]
+    
+    Definitions:
+      <option>      An option reported by the -options option
+      <vmid>        Virtual Machine Identifier. A vmid takes the following form:
+                         <lvmid>[@<hostname>[:<port>]]
+                    Where <lvmid> is the local vm identifier for the target
+                    Java virtual machine, typically a process id; <hostname> is
+                    the name of the host running the target Java virtual machine;
+                    and <port> is the port number for the rmiregistry on the
+                    target host. See the jvmstat documentation for a more complete
+                    description of the Virtual Machine Identifier.
+      <lines>       Number of samples between header lines.
+      <interval>    Sampling interval. The following forms are allowed:
+                        <n>["ms"|"s"]
+                    Where <n> is an integer and the suffix specifies the units as 
+                    milliseconds("ms") or seconds("s"). The default units are "ms".
+      <count>       Number of samples to take before terminating.
+      -J<flag>      Pass <flag> directly to the runtime system.
+    
+## jstat 参数解释
+    Options — 选项，我们一般使用 -gcutil 查看gc情况
+    
+    vmid — VM的进程号，即当前运行的java进程号
+    
+    interval — 间隔时间，单位为秒或者毫秒
+    
+    count — 打印次数，如果缺省则打印无数次
+
+## Options选项
+    -class：统计class loader行为信息
+    -compile：统计编译行为信息
+    -gc：统计jdk gc时heap信息
+    -gccapacity：统计不同的generations（不知道怎么翻译好，包括新生区，老年区，permanent区）相应的heap容量情况
+    -gccause：统计gc的情况，（同-gcutil）和引起gc的事件
+    -gcnew：统计gc时，新生代的情况
+    -gcnewcapacity：统计gc时，新生代heap容量
+    -gcold：统计gc时，老年区的情况
+    -gcoldcapacity：统计gc时，老年区heap容量
+    -gcpermcapacity：统计gc时，permanent区heap容量
+    -gcutil：统计gc时，heap情况
+    -printcompilation：在Java的方法被编译时，打印其跟踪信息
