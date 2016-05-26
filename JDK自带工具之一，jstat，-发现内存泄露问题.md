@@ -1,4 +1,4 @@
-# 说明
+# 前言
 当java程序出现OOM异常而你需要重现分析并诊断时，或者你想检查你的应用程序是否有内存泄露的问题时，你该怎么办?
 
 很明显，top, ps之类的工具是远远不够的，这时候你可以选择一些工具，比如Jprobe,Jprofiler,Rational Purify等等这些商业授权的Java剖析工具，它们很好用，但是还得需要MONEY；或许我们可以考虑一下JDK自带的一些免费工具，比如: jstack, jconsole, jinfo, jmap, jdb, jstat
