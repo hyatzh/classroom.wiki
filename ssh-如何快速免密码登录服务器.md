@@ -49,3 +49,5 @@
          ControlMaster auto
          ControlPath ~/.ssh/persist/master-%r@%h:%p
          ControlPersist yes
+
+# 第三步，OK!
