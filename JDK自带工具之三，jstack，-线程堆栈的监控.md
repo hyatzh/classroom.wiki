@@ -9,17 +9,17 @@ jstack用于打印出给定的java进程ID或core file或远程调试服务的Ja
     jstack [ option ] [server-id@]remote-hostname-or-IP
 # 常用参数说明
 1、options： 
-executable Java executable from which the core dump was produced.
-(可能是产生core dump的java可执行程序)
-core 将被打印信息的core dump文件
-remote-hostname-or-IP 远程debug服务的主机名或ip
-server-id 唯一id,假如一台主机上多个远程debug服务 
+    executable Java executable from which the core dump was produced.
+    (可能是产生core dump的java可执行程序)
+    core 将被打印信息的core dump文件
+    remote-hostname-or-IP 远程debug服务的主机名或ip
+    server-id 唯一id,假如一台主机上多个远程debug服务 
 2、基本参数：
--F当’jstack [-l] pid’没有相应的时候强制打印栈信息
--l长列表. 打印关于锁的附加信息,例如属于java.util.concurrent的ownable synchronizers列表.
--m打印java和native c/c++框架的所有栈信息.
--h | -help打印帮助信息
-pid 需要被打印配置信息的java进程id,可以用jps查询.
+    -F当’jstack [-l] pid’没有相应的时候强制打印栈信息
+    -l长列表. 打印关于锁的附加信息,例如属于java.util.concurrent的ownable synchronizers列表.
+    -m打印java和native c/c++框架的所有栈信息.
+    -h | -help打印帮助信息
+    pid 需要被打印配置信息的java进程id,可以用jps查询.
 
 
 
